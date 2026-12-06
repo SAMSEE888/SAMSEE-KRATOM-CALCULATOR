@@ -244,6 +244,11 @@
             border-radius: 10px; padding: 8px 12px; font-size: 11px; color: #67e8f9;
             font-family: 'JetBrains Mono', monospace;
         }
+        .hint-box-amber {
+            background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.25);
+            border-radius: 10px; padding: 8px 12px; font-size: 11px; color: #fcd34d;
+            font-family: 'JetBrains Mono', monospace;
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen">
@@ -280,7 +285,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-full font-bold" id="versionBadge">v5.2.0</span>
+                        <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-full font-bold" id="versionBadge">v5.3.0</span>
                         <div class="hidden sm:block font-mono text-xs text-gray-500 font-semibold tabular-nums" id="clock">--:--:--</div>
                     </div>
                 </div>
@@ -407,19 +412,61 @@
                                 <span class="text-gray-400">③ ค่าแรง <span class="text-gray-500 text-xs font-mono">(<span id="brLaborKg">0</span> kg × ฿<span id="brLaborPrice">20</span>)</span></span>
                                 <span class="font-mono font-bold val-violet num-mono shrink-0" id="costLabor">฿0</span>
                             </div>
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="text-gray-400">④ ค่าขวดบรรจุ <span class="text-gray-500 text-xs font-mono">(<span id="brBottles">0</span> ขวด × ฿<span id="brBottlePrice">5</span>)</span></span>
+                                <span class="font-mono font-bold val-rose num-mono shrink-0" id="costBottleBrew">฿0</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="text-gray-400">⑤ ต้นทุนแฝง <span class="text-gray-500 text-xs font-mono">(<span id="brHiddenBottles">0</span> ขวด × ฿<span id="brHiddenPrice">4</span>)</span></span>
+                                <span class="font-mono font-bold text-gray-300 num-mono shrink-0" id="costHiddenBrew">฿0</span>
+                            </div>
                             <div class="divider my-2"></div>
                             <div class="flex justify-between items-center gap-2 text-base">
-                                <span class="text-white font-bold">รวมต้นทุนการต้ม</span>
+                                <span class="text-white font-bold">รวมต้นทุนการต้ม (ครบถ้วน)</span>
                                 <span class="font-mono font-bold val-amber num-mono text-lg" id="costBrewTotal">฿0</span>
                             </div>
                             <div class="flex justify-between items-center gap-2">
-                                <span class="text-gray-300 font-medium">ต้นทุนน้ำดิบ / ลิตร</span>
+                                <span class="text-gray-300 font-medium">ต้นทุนน้ำดิบ / ลิตร <span class="text-gray-600 text-[10px] font-mono">(ไม่รวมขวด)</span></span>
                                 <span class="font-mono font-bold val-cyan num-mono" id="costPerLiter">฿0</span>
                             </div>
                             <div class="flex justify-between items-center gap-2">
-                                <span class="text-gray-300 font-medium">ต้นทุนน้ำดิบ / ขวด</span>
+                                <span class="text-gray-300 font-medium">ต้นทุนน้ำดิบ / ขวด <span class="text-gray-600 text-[10px] font-mono">(ไม่รวมขวด)</span></span>
                                 <span class="font-mono font-bold val-purple num-mono" id="costPerBottleBrew">฿0</span>
                             </div>
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="text-white font-semibold">💵 ต้นทุนรวม / ขวด <span class="text-gray-500 text-[10px] font-mono">(รวมขวด+แฝง)</span></span>
+                                <span class="font-mono font-bold val-rose num-mono" id="costPerBottleFull">฿0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 🆕 Sell-price block for raw-water wholesale -->
+                    <div class="card-glass p-5 mb-4 border-t-4" style="border-top-color:#10b981;">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
+                            <span class="text-xs font-semibold text-gray-300 uppercase tracking-widest font-mono">💰 ขายส่งน้ำดิบ (ไม่ผสม)</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <div>
+                                <label class="text-[10px] text-gray-400 block mb-1.5 font-mono uppercase tracking-wider">ราคาขายส่ง (฿/ขวด)</label>
+                                <input type="number" id="brewSellPrice" step="1" min="0" value="25" class="w-full bg-black/60 border border-emerald-500/30 rounded-xl p-2.5 text-emerald-400 font-bold text-center num-mono text-lg">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-gray-400 block mb-1.5 font-mono uppercase tracking-wider">รายได้รวม (฿)</label>
+                                <div class="w-full bg-black/40 border border-white/10 rounded-xl p-2.5 text-center num-mono">
+                                    <span class="text-white font-bold text-lg" id="brewRevenue">฿0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-black/30 p-3 rounded-xl border border-white/5 space-y-1.5 text-sm">
+                            <div class="flex justify-between"><span class="text-gray-500">ต้นทุนรวม / ขวด</span><span id="brewCostPerBottleShow" class="font-bold val-rose num-mono">฿0</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">ราคาขาย / ขวด</span><span id="brewSellPriceShow" class="font-bold val-green num-mono">฿0</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">กำไร / ขวด</span><span id="brewProfitPerBottle" class="font-bold val-amber num-mono">฿0</span></div>
+                            <div class="flex justify-between border-t border-white/5 pt-1.5"><span class="text-white font-semibold">กำไรรวมทั้งหมด</span><span id="brewProfitTotal" class="font-bold val-green num-mono">฿0</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Margin</span><span id="brewMargin" class="font-bold val-green num-mono">0%</span></div>
+                        </div>
+                        <div class="hint-box-amber mt-3">
+                            ⚠️ ต้นทุนน้ำดิบ / ลิตร และ / ขวด (ไม่รวมขวด) ใช้ส่งต่อไป Mix — ไม่ double-count ขวด เพราะ Mix คิดค่าขวดเองอยู่แล้ว
                         </div>
                     </div>
 
@@ -745,7 +792,7 @@
                         <span>·</span>
                         <span>KRATOM</span>
                         <span>·</span>
-                        <span class="font-mono" id="footerVersion">v5.2.0</span>
+                        <span class="font-mono" id="footerVersion">v5.3.0</span>
                     </div>
                     <span>|| เครื่องคำนวณการผลิตและผสม ||</span>
                 </div>
@@ -778,12 +825,12 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <script>
     /* ============================================================
-       KRATOM CALCULATOR PRO — v5.2.0
-       NEW: Ingredient editor overhaul (add/edit/delete fixed)
+       KRATOM CALCULATOR PRO — v5.3.0
+       v5.3.0: Brew tab now includes bottle + hidden costs (raw-water wholesale)
        ============================================================ */
 
     const STORAGE_KEY = 'kratom_calc_v51'; // Keep same key for backward compat
-    const APP_VERSION = 'v5.2.0';
+    const APP_VERSION = 'v5.3.0';
     const COMMON_UNITS = ['ml', 'L', 'g', 'kg', 'เม็ด', 'ชิ้น', 'ขวด', 'อัน', 'ฟอง', 'ลูก'];
 
     const $ = id => document.getElementById(id);
@@ -824,6 +871,7 @@
         sellPriceRed: 35,
         sellPriceBm: 35,
         sellPriceOriginal: 25,
+        brewSellPrice: 25,
         redIngredients: [
             { id: 'red_coke',   name: 'โค้กฝาแดง',    unit: 'L',  enabled: true, qty: 7,   price: 15, pricePer: 1,  color: '#ef4444' },
             { id: 'red_syrup',  name: 'ยาแก้ไอฝาแดง', unit: 'ml', enabled: true, qty: 140, price: 12, pricePer: 60, color: '#f472b6' },
@@ -861,6 +909,7 @@
                     merged.extractPercent = Math.round(legacyYield * 100);
                     delete merged.evaporationPercent;
                 }
+                if (merged.brewSellPrice === undefined) merged.brewSellPrice = 25;
                 return merged;
             }
         } catch (e) { console.warn('Load config failed:', e); }
@@ -895,7 +944,7 @@
     updateClock();
 
     /* ══════════════════════════════════════════════════════════ */
-    /* BREW CALCULATION                                          */
+    /* BREW CALCULATION  (v5.3: bottle + hidden costs included) */
     /* ══════════════════════════════════════════════════════════ */
     function calcBrew() {
         const cfg = CONFIG;
@@ -920,11 +969,21 @@
         const leafCost = leaves * cfg.costLeaves;
         const utilityCost = water * cfg.brewUtilityCostPerLiter;
         const laborCost = leaves * cfg.brewLaborCostPerKg;
-        const totalCost = leafCost + utilityCost + laborCost;
-        const costPerLiter = rawExtract > 0 ? totalCost / rawExtract : 0;
-        const costPerBottle = bottles > 0 ? totalCost / bottles : 0;
+        const bottleCost = bottles * cfg.costBottle;      // ④ NEW
+        const hiddenCost = bottles * cfg.costHidden;      // ⑤ NEW
+        const productionCost = leafCost + utilityCost + laborCost;   // brew-only (no packaging)
+        const totalCost = productionCost + bottleCost + hiddenCost;  // full cost incl. bottles
+        const costPerLiter = rawExtract > 0 ? productionCost / rawExtract : 0; // for Mix forwarding (no double count)
+        const costPerBottleBrew = bottles > 0 ? productionCost / bottles : 0;  // brew-only per bottle
+        const costPerBottleFull = bottles > 0 ? totalCost / bottles : 0;      // full cost per bottle
 
-        return { leaves, water, rawExtract, bottles, leafCost, utilityCost, laborCost, totalCost, costPerLiter, costPerBottle };
+        return {
+            leaves, water, rawExtract, bottles,
+            leafCost, utilityCost, laborCost,
+            bottleCost, hiddenCost,
+            productionCost, totalCost,
+            costPerLiter, costPerBottleBrew, costPerBottleFull
+        };
     }
 
     function renderBrew() {
@@ -954,14 +1013,38 @@
         $('brUtilPrice').textContent = fmt(CONFIG.brewUtilityCostPerLiter, 2);
         $('brLaborKg').textContent = fmt(r.leaves, 2);
         $('brLaborPrice').textContent = fmt(CONFIG.brewLaborCostPerKg, 2);
+        $('brBottles').textContent = fmt(r.bottles);
+        $('brBottlePrice').textContent = fmt(CONFIG.costBottle, 2);
+        $('brHiddenBottles').textContent = fmt(r.bottles);
+        $('brHiddenPrice').textContent = fmt(CONFIG.costHidden, 2);
+
         $('costLeaf').textContent = '฿' + fmt(r.leafCost, 2);
         $('costUtility').textContent = '฿' + fmt(r.utilityCost, 2);
         $('costLabor').textContent = '฿' + fmt(r.laborCost, 2);
+        $('costBottleBrew').textContent = '฿' + fmt(r.bottleCost, 2);
+        $('costHiddenBrew').textContent = '฿' + fmt(r.hiddenCost, 2);
         $('costBrewTotal').textContent = '฿' + fmt(r.totalCost, 2);
         $('costPerLiter').textContent = '฿' + fmt(r.costPerLiter, 2);
-        $('costPerBottleBrew').textContent = '฿' + fmt(r.costPerBottle, 2);
+        $('costPerBottleBrew').textContent = '฿' + fmt(r.costPerBottleBrew, 2);
+        $('costPerBottleFull').textContent = '฿' + fmt(r.costPerBottleFull, 2);
         $('forwardAmountLabel').textContent = fmt(r.rawExtract, 2) + ' L';
         $('forwardCostLabel').textContent = fmt(r.costPerLiter, 2);
+
+        // ── Raw-water wholesale sell block ──
+        const sellPrice = Math.max(0, CONFIG.brewSellPrice || 0);
+        const revenue = r.bottles * sellPrice;
+        const profitTotal = revenue - r.totalCost;
+        const profitPerBottle = r.bottles > 0 ? profitTotal / r.bottles : 0;
+        const margin = revenue > 0 ? (profitTotal / revenue) * 100 : 0;
+
+        $('brewSellPrice').value = sellPrice;
+        $('brewRevenue').textContent = '฿' + fmt(revenue, 2);
+        $('brewCostPerBottleShow').textContent = '฿' + fmt(r.costPerBottleFull, 2);
+        $('brewSellPriceShow').textContent = '฿' + fmt(sellPrice, 2);
+        $('brewProfitPerBottle').textContent = '฿' + fmt(profitPerBottle, 2);
+        $('brewProfitTotal').textContent = '฿' + fmt(profitTotal, 2);
+        $('brewMargin').textContent = fmt(margin, 1) + '%';
+
         return r;
     }
 
@@ -978,6 +1061,11 @@
     $('brewExtractL').addEventListener('input', e => {
         brewState.lastInput = 'extractL';
         brewState.extractL = parseNum(e.target.value);
+        renderBrew();
+    });
+    $('brewSellPrice').addEventListener('input', e => {
+        CONFIG.brewSellPrice = Math.max(0, parseNum(e.target.value));
+        saveConfig();
         renderBrew();
     });
 
@@ -1476,6 +1564,7 @@
         $('cfgBaseWater').value = CONFIG.mixBaseWater;
         $('cfgBottlePerL').value = CONFIG.mixBottlePerLiter;
         $('cfgYield').value = CONFIG.mixYieldPercent;
+        $('brewSellPrice').value = CONFIG.brewSellPrice;
         updateMixCfgSummary();
     }
 
@@ -1642,7 +1731,7 @@
     /* ══════════════════════════════════════════════════════════ */
     function init() {
         console.log('%c🍃 KRATOM Calculator Pro ' + APP_VERSION, 'color:#10b981;font-weight:bold;font-size:14px');
-        console.log('%c   Ingredient editor: inline edit (no focus loss) + live cost preview', 'color:#22d3ee;font-weight:600');
+        console.log('%c   v5.3: Brew tab now includes bottle + hidden costs', 'color:#22d3ee;font-weight:600');
 
         $('versionBadge').textContent = APP_VERSION;
         $('footerVersion').textContent = APP_VERSION;
